@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Portfolio Flávio Sebastião</title>
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #102a43;
+      background: linear-gradient(135deg, #f5f8ff 0%, #eef4ff 100%);
+      min-height: 100vh;
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    body, button, input, textarea {
+      font-family: 'Inter', sans-serif;
+    }
+    section {
+      position: relative;
+      padding: 5rem 0;
+    }
+    .section-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.85rem;
+      font-size: clamp(2rem, 2.5vw, 2.5rem);
+      font-weight: 700;
+      margin-bottom: 1.75rem;
+    }
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(15, 23, 42, 0.12);
+    }
+    header {
+      position: relative;
+      overflow: hidden;
+      min-height: 82vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top center, rgba(15, 77, 191, 0.25), transparent 28%), linear-gradient(180deg, #0f4dbf 0%, #061c3c 100%);
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.16), transparent 15%), radial-gradient(circle at 80% 10%, rgba(255,255,255,0.1), transparent 12%);
+      pointer-events: none;
+    }
+    h1, h2, h5 {
+      font-weight: 700;
+    }
+    .navbar {
+      background: rgba(6, 17, 48, 0.75) !important;
+      backdrop-filter: blur(18px);
+    }
+    .navbar-brand {
+      letter-spacing: 0.1em;
+    }
+    .nav-link {
+      color: rgba(241, 245, 255, 0.92) !important;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+    .nav-link:hover {
+      color: #ffffff !important;
+    }
+    .hero-lead {
+      max-width: 680px;
+      margin: 0 auto;
+      color: rgba(255, 255, 255, 0.92);
+    }
+    .header-bg {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(135deg, rgba(255,255,255,0.04), transparent 45%), radial-gradient(circle at 20% 30%, rgba(255,255,255,0.14), transparent 12%);
+      transform: translateY(0);
+      transition: transform 0.1s ease-out;
+      will-change: transform;
+    }
+    .header-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(6, 17, 48, 0.05), rgba(6, 17, 48, 0.65));
+    }
+    .header-content {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 820px);
+      padding: 4rem 1.5rem;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 2rem;
+      box-shadow: 0 40px 120px rgba(4, 15, 48, 0.24);
+      backdrop-filter: blur(28px);
+    }
+    .hero-title {
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      letter-spacing: 0.02em;
+      line-height: 1.04;
+    }
+    .profile-img {
+      width: 160px;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid rgba(255, 255, 255, 0.32);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.22);
+      margin-bottom: 1.75rem;
+    }
+    .hero-actions {
+      margin-top: 2rem;
+    }
+    .btn-light {
+      background: #ffffff;
+      color: #0f4dbf;
+      font-weight: 700;
+      border-radius: 999px;
+      padding: 0.95rem 2rem;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+    }
+    .btn-light:hover {
+      background: #f8fbff;
+    }
+    .card {
+      min-height: 24rem;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 1.4rem;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(18px);
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+    .card-body {
+      padding: 2rem;
+    }
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 38px 96px rgba(15, 23, 42, 0.18);
+      border-color: rgba(15, 23, 42, 0.18);
+    }
+    .feature-card {
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 1.4rem;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(16px);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 28px 70px rgba(15, 23, 42, 0.14);
+      border-color: rgba(15, 23, 42, 0.16);
+    }
+    .list-group-item {
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 1rem;
+      margin-bottom: 0.9rem;
+      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.05);
+      background: rgba(255, 255, 255, 0.96);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .list-group-item:hover {
+      transform: translateX(6px);
+      border-color: rgba(15, 23, 42, 0.14);
+      box-shadow: 0 22px 44px rgba(15, 23, 42, 0.06);
+    }
+    .footer-small {
+      opacity: 0.85;
+      font-size: 0.95rem;
+    }
+    a {
+      color: #0f4dbf;
+    }
+    a:hover {
+      color: #081d43;
+    }
+    .project-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(15, 77, 191, 0.12);
+      color: #0f4dbf;
+      border-radius: 999px;
+      padding: 0.35rem 0.85rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-top: 1rem;
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s ease, transform 0.85s ease;
+    }
+    .reveal-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal > * {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal-visible > * {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (max-width: 992px) {
+      .card {
+        min-height: 22rem;
+      }
+      .card-body {
+        padding: 1.75rem;
+      }
+      .hero-title {
+        font-size: clamp(2.8rem, 7vw, 4.5rem);
+      }
+      .header-content {
+        padding: 2.5rem 1.25rem;
+      }
+    }
+    @media (max-width: 768px) {
+      header {
+        min-height: 72vh;
+      }
+      .navbar .container {
+        flex-wrap: wrap;
+      }
+      .navbar-nav {
+        margin-top: 1rem;
+      }
+      .card {
+        min-height: 20rem;
+      }
+      .profile-img {
+        width: 150px;
+        height: 150px;
+      }
+    }
+    @media (max-width: 576px) {
+      .header-content {
+        padding: 2rem 1rem;
+      }
+      .hero-title {
+        font-size: 2.4rem;
+      }
+      .project-badge {
+        font-size: 0.84rem;
+      }
+      .card {
+        min-height: auto;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#"><i class="fa-solid fa-code"></i> Flávio Sebastião</a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Work</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header class="text-white text-center">
+    <div class="header-bg" id="heroBg"></div>
+    <div class="header-overlay"></div>
+    <div class="container header-content">
+      <img src="assets/img/profile.png" alt="Profile" class="profile-img mb-4">
+      <h1 class="fw-bold hero-title mb-4">Professional design and technology leadership for modern digital organizations.</h1>
+      <p class="lead hero-lead mb-4">I create clean, high-impact product experiences and cloud platforms that deliver measurable business results.</p>
+      <a href="#projects" class="btn btn-light btn-lg mt-3"><i class="fa-solid fa-arrow-down"></i> Explore work</a>
+    </div>
+  </header>
+
+  <!-- About -->
+  <section id="about" class="py-5 reveal">
+    <div class="container">
+      <h2 class="fw-bold mb-4"><i class="fa-solid fa-building-columns"></i> About</h2>
+      <p class="fs-5">I design and deliver high-impact software products across web, data, cloud and security. My work combines technical leadership with practical delivery, helping teams deploy resilient systems, accelerate growth, and solve complex challenges with modern stacks.</p>
+      <div class="row mt-4">
+        <div class="col-md-4">
+          <div class="card shadow-sm p-4 h-100 border-0">
+            <h5 class="fw-bold">Strategy</h5>
+            <p>Product vision, architecture planning, and data-informed roadmaps for enterprise-grade delivery.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card shadow-sm p-4 h-100 border-0">
+            <h5 class="fw-bold">Execution</h5>
+            <p>Building scalable platforms with Python, cloud automation, secure APIs, and collaborative design workflows.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card shadow-sm p-4 h-100 border-0">
+            <h5 class="fw-bold">Impact</h5>
+            <p>Delivering solutions that improve education access, sustainability initiatives, and operational resilience.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="py-5 bg-white reveal">
+    <div class="container">
+      <h2 class="fw-bold mb-4"><i class="fa-solid fa-lightbulb"></i> Technology portfolio</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card shadow-sm h-100">
+            <div class="card-body">
+              <i class="fa-solid fa-chart-line fa-3x mb-3 text-primary"></i>
+              <h5 class="card-title fw-bold">Enterprise Analytics Platform</h5>
+              <p class="card-text">Designed dashboard and data pipeline for business intelligence, enabling leaders to track performance across operations in real time.</p>
+              <span class="project-badge"><i class="fa-solid fa-code"></i> Python • SQL • Dash</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card shadow-sm h-100">
+            <div class="card-body">
+              <i class="fa-solid fa-shield fa-3x mb-3 text-success"></i>
+              <h5 class="card-title fw-bold">Cybersecurity Automation</h5>
+              <p class="card-text">Built automated threat detection scripts and risk reporting tools to harden infrastructure and reduce incident response time.</p>
+              <span class="project-badge"><i class="fa-solid fa-lock"></i> Python • Security • Automation</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card shadow-sm h-100">
+            <div class="card-body">
+              <i class="fa-solid fa-cloud fa-3x mb-3 text-warning"></i>
+              <h5 class="card-title fw-bold">Cloud Operations Framework</h5>
+              <p class="card-text">Delivered cloud deployment orchestration and infrastructure-as-code for highly available web services.</p>
+              <span class="project-badge"><i class="fa-solid fa-server"></i> AWS • Terraform • CI/CD</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4 mt-3">
+        <div class="col-md-4">
+          <div class="card shadow-sm h-100">
+            <div class="card-body">
+              <i class="fa-solid fa-robot fa-3x mb-3 text-info"></i>
+              <h5 class="card-title fw-bold">AI Recommendation Engine</h5>
+              <p class="card-text">Created a recommendation engine to personalize content and optimize user journeys on digital platforms.</p>
+              <span class="project-badge"><i class="fa-solid fa-brain"></i> ML • Python • APIs</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card shadow-sm h-100">
+            <div class="card-body">
+              <i class="fa-solid fa-laptop-code fa-3x mb-3 text-danger"></i>
+              <h5 class="card-title fw-bold">Developer Productivity Toolkit</h5>
+              <p class="card-text">Built tooling and dashboards to accelerate development workflows and reduce manual deployment overhead.</p>
+              <span class="project-badge"><i class="fa-solid fa-tools"></i> Bash • Python • GitHub Actions</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card shadow-sm h-100">
+            <div class="card-body">
+              <i class="fa-solid fa-network-wired fa-3x mb-3 text-secondary"></i>
+              <h5 class="card-title fw-bold">IoT Fleet Management</h5>
+              <p class="card-text">Launched a real-time IoT monitoring platform for sensor networks, enabling predictive maintenance and remote control.</p>
+              <span class="project-badge"><i class="fa-solid fa-satellite-dish"></i> MQTT • FastAPI • Monitoring</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4 mt-3">
+        <div class="col-md-4">
+          <div class="card shadow-sm h-100">
+            <div class="card-body">
+              <i class="fa-solid fa-school fa-3x mb-3 text-primary"></i>
+              <h5 class="card-title fw-bold">Digital Learning Suite</h5>
+              <p class="card-text">Developed an online learning experience for students with interactive modules, assessments, and performance tracking.</p>
+              <span class="project-badge"><i class="fa-solid fa-graduation-cap"></i> Django • UX • PostgreSQL</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card shadow-sm h-100">
+            <div class="card-body">
+              <i class="fa-solid fa-recycle fa-3x mb-3 text-success"></i>
+              <h5 class="card-title fw-bold">Circular Economy Portal</h5>
+              <p class="card-text">Designed a sustainability marketplace that connects recyclers, donors, and municipal services.</p>
+              <span class="project-badge"><i class="fa-solid fa-leaf"></i> Django • PostgreSQL • UX</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card shadow-sm h-100">
+            <div class="card-body">
+              <i class="fa-solid fa-gamepad fa-3x mb-3 text-warning"></i>
+              <h5 class="card-title fw-bold">Interactive Tech Demo</h5>
+              <p class="card-text">Created a polished interactive demo that highlights product capability, design, and technical depth.</p>
+              <span class="project-badge"><i class="fa-solid fa-paint-brush"></i> UX • C++ • SDL2</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Competências -->
+  <section class="py-5 reveal">
+    <div class="container">
+      <h2 class="fw-bold mb-4"><i class="fa-solid fa-lightbulb"></i> Skills</h2>
+      <ul class="list-group">
+        <li class="list-group-item" title="Shell scripting, command-line automation, and Linux system work."><i class="fa-brands fa-linux"></i> Linux & Bash scripting</li>
+        <li class="list-group-item" title="C programming, pointer management, and memory-safe low-level design."><i class="fa-solid fa-microchip"></i> Low-level programming (C, pointers, memory)</li>
+        <li class="list-group-item" title="Python development with FastAPI, automation scripts, and backend logic."><i class="fa-brands fa-python"></i> Python (FastAPI, automation)</li>
+        <li class="list-group-item" title="Web applications using Django with PostgreSQL databases and backend APIs."><i class="fa-solid fa-database"></i> Django + PostgreSQL (web apps)</li>
+        <li class="list-group-item" title="Game development and interactive graphics using C++ and SDL2."><i class="fa-solid fa-gamepad"></i> C++ + SDL2 (game dev)</li>
+        <li class="list-group-item" title="Network fundamentals, security practices, and Cisco NetAcad knowledge."><i class="fa-solid fa-shield-halved"></i> Networking & Security (Cisco NetAcad)</li>
+        <li class="list-group-item" title="Collaborative learning, peer review, and self-development methods."><i class="fa-solid fa-users"></i> Peer-to-peer & autonomy (42 methodology)</li>
+        <li class="list-group-item" title="Clear technical communication, storytelling, and presenting ideas effectively."><i class="fa-solid fa-book-open"></i> Communication & storytelling</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Contato -->
+  <section id="contact" class="py-5 bg-white reveal">
+    <div class="container">
+      <h2 class="fw-bold mb-4"><i class="fa-solid fa-envelope"></i> Contact</h2>
+      <ul class="list-unstyled">
+        <li><i class="fa-solid fa-at"></i> Email: jossebastiao472@gmail.com</li>
+        <li><i class="fa-brands fa-github"></i> GitHub: <a href="https://github.com/flavio-sebastiao">github.com/ortga777</a></li>
+        <li><i class="fa-brands fa-linkedin"></i> LinkedIn: <a href="https://linkedin.com/in/flavio-sebastiao">linkedin.com/in/flaviosebastiao</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white text-center py-3">
+    <p>© 2026 Flávio Sebastião - Tech Portfolio</p>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener("click", function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute("href")).scrollIntoView({
+          behavior: "smooth"
+        });
+      });
+    });
+
+    const heroBg = document.getElementById('heroBg');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      if (heroBg) {
+        heroBg.style.transform = `translateY(${scrollTop * -0.2}px)`;
+      }
+    });
+
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('reveal-visible');
+          const children = entry.target.querySelectorAll(':scope > *');
+          children.forEach((child, index) => {
+            child.style.transitionDelay = `${index * 0.08}s`;
+          });
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+  </script>
+</body>
+</html>
